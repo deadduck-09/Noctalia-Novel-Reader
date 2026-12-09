@@ -1,35 +1,35 @@
-#!/usr/bin/env python3
-# Copyright (C) 2026 dhrruvsharma
+# SPDX-License-Identifier: GPL-3.0-or-later AND MIT
 #
-# This file is distributed under the GNU General Public License, version 3
-# or (at your option) any later version.
+# Ported from dhrruvsharma/shell:
+#   https://github.com/dhrruvsharma/shell/blob/main/quickshell/scripts/novel_server/providers/chikari.py
+# The port and its changes: Copyright (C) 2026 dhrruvsharma,
+# GPL-3.0-or-later. The original is under the MIT License:
 #
-# Modified by deadduck-09 for the Noctalia plugin:
-# - Removed QuickShell-era code and storage layer
-# - Moved data paths into the plugin directory
-# - Added plugin-specific endpoints and caching support
+# Copyright (c) 2021 Rajarshee Chatterjee
 #
-# Copyright (C) 2026 dhrruvsharma
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
 #
-# This file is distributed under the GNU General Public License, version 3
-# or (at your option) any later version.
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
 #
-# Modified by deadduck-09 for the Noctalia plugin:
-# - Removed QuickShell-era code and storage layer
-# - Moved data paths into the plugin directory
-# - Added plugin-specific endpoints and caching support
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 #
-# Copyright (C) 2026 dhrruvsharma
+# Modified by deadduck-09 in 2026 for the Noctalia Novel plugin:
+# - Ported from LNReader chikari provider to Noctalia Novel plugin format
+# - Adapted API endpoints for Noctalia plugin system
+# - Integrated into novel_server/providers structure
 #
-# This file is distributed under the GNU General Public License, version 3
-# or (at your option) any later version.
-#
-# Modified by deadduck-09 for the Noctalia plugin:
-# - Removed QuickShell-era code and storage layer
-# - Moved data paths into the plugin directory
-# - Added plugin-specific endpoints and caching support
-#
-#!/usr/bin/env python3
 import os, sys
 
 import os, sys

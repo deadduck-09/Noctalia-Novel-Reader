@@ -1,35 +1,14 @@
-#!/usr/bin/env python3
-# Copyright (C) 2026 dhrruvsharma
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
-# This file is distributed under the GNU General Public License, version 3
-# or (at your option) any later version.
+# Ported from dhrruvsharma/shell:
+#   https://github.com/dhrruvsharma/shell/blob/main/quickshell/scripts/manga_server.py
+# The port and its changes: Copyright (C) 2026 dhrruvsharma,
+# GPL-3.0-or-later. See LICENSE file.
 #
-# Modified by deadduck-09 for the Noctalia plugin:
-# - Removed QuickShell-era code and storage layer
-# - Moved data paths into the plugin directory
-# - Added plugin-specific endpoints and caching support
+# The Luau panel is ported from the Quickshell/QML plugins in dhrruvsharma/shell.
+# The original UI code is (c) 2026 dhrruvsharma and is used with permission.
+# The Noctalia plugin is (c) 2026 deadduck-9.
 #
-# Copyright (C) 2026 dhrruvsharma
-#
-# This file is distributed under the GNU General Public License, version 3
-# or (at your option) any later version.
-#
-# Modified by deadduck-09 for the Noctalia plugin:
-# - Removed QuickShell-era code and storage layer
-# - Moved data paths into the plugin directory
-# - Added plugin-specific endpoints and caching support
-#
-# Copyright (C) 2026 dhrruvsharma
-#
-# This file is distributed under the GNU General Public License, version 3
-# or (at your option) any later version.
-#
-# Modified by deadduck-09 for the Noctalia plugin:
-# - Removed QuickShell-era code and storage layer
-# - Moved data paths into the plugin directory
-# - Added plugin-specific endpoints and caching support
-#
-#!/usr/bin/env python3
 import os, sys
 
 import os, sys
