@@ -1,122 +1,215 @@
-# Novel
+# Novel Reader for Noctalia
 
-A lightweight novel browser and reader for Noctalia — **Browse**, **Library**
-and a distraction-free **Reader**, with multiple sources. Colors come from the
-active Noctalia palette, so it always matches your theme.
+A lightweight novel browser and reader for Noctalia v5, featuring **Browse**, **Library**, and a distraction-free **Reader** with multiple novel sources.
 
-Ported from a Quickshell/QML panel to the Noctalia v5 (Luau) plugin system.
+Colors automatically follow your active Noctalia palette, keeping the interface consistent with your desktop theme.
 
-## Panels
-
-| Panel    | Command                                    |
-| -------- | ------------------------------------------ |
-| `reader` | `noctalia msg panel-toggle gigi/novel:reader` |
+Ported from a Quickshell (QML) panel to the Noctalia v5 Luau plugin system.
 
 ## Features
 
-- **Browse** — Hot / Latest lists and full-text search, cover grid.
-- **Sources** — FreeWebNovel, Chikari, NovelArrow (switch live from the panel).
-- **Detail** — cover, author, status, genres, description, filterable and
-  sortable chapter list, Continue / Next Chapter.
-- **Library** — saved novels with last-read chapter; stored in the plugin's own
-  data directory.
-- **Reader** — clean paragraphs, adjustable text size, progress bar, prev/next
-  chapter, paragraph-level highlighting.
+- **Browse** — Explore popular and latest novels, search for titles, and browse cover grids.
+- **Multiple Sources** — Switch between FreeWebNovel, Chikari, and NovelArrow directly from the panel.
+- **Novel Details** — View covers, authors, status, genres, descriptions, and chapter lists.
+- **Chapter Management** — Filter and sort chapters, start from the beginning, or continue reading.
+- **Library** — Save novels and track your last-read chapter.
+- **Reader** — Distraction-free reading with adjustable text size and paragraph-level highlighting.
+- **Reading Progress** — Progress indicator and previous/next chapter navigation.
+- **Automatic Theming** — Colors adapt to your active Noctalia palette.
 
-## Keyboard
+## Panels
 
-Reader:
-
-| Key       | Action              |
-| --------- | ------------------- |
-| `b`       | Back (to detail/list/close) |
-| `j` / `k` | Move down / up through paragraphs (wraps to next/previous chapter at the ends) |
-| `m`       | Highlight / unhighlight the focused paragraph |
-| `n` / `p` | Next / previous chapter |
-| `l`       | Toggle library       |
-| `+` / `-` | Larger / smaller text |
-
-Clicking a paragraph also toggles its highlight. Highlights are saved per
-chapter in the plugin's data directory (`highlights.json`).
-
-Detail:
-
-| Key | Action                  |
-| --- | ----------------------- |
-| `b` | Back to the list        |
-| `l` | Toggle library          |
-| `s` | Start from chapter 1    |
-| `c` | Continue last read      |
-| `n` | Read the next chapter   |
+| Panel  | Command                                       |
+| ------ | --------------------------------------------- |
+| Reader | `noctalia msg panel-toggle gigi/novel:reader` |
 
 ## Requirements
 
-- Noctalia v5 with plugin API 43 or newer
-- `python3`
-- Python packages: `Pillow` (cover resizing) and `curl_cffi` (preferred HTTP
-  client for some sources)
+- Noctalia v5 (Plugin API 43 or newer)
+- Python 3
+- Git
 
-Install them system-wide or in a virtualenv:
+## Installation
 
-```sh
+### 1. Install dependencies
+
+On Arch Linux:
+
+```bash
+sudo pacman -S --needed git python
+```
+
+### 2. Set up the Python environment
+
+Create a dedicated virtual environment:
+
+```bash
 python3 -m venv ~/.venvs/novel
+```
+
+Install the required Python packages:
+
+```bash
+~/.venvs/novel/bin/pip install --upgrade pip
 ~/.venvs/novel/bin/pip install curl_cffi pillow
 ```
 
-If you use a venv, point the plugin's **Python executable** setting at the
-venv's absolute path. Relative paths and `~` are not expanded:
+Using a virtual environment keeps the plugin dependencies isolated from your system Python.
+
+### 3. Install the plugin
+
+Clone the repository into your Noctalia plugins directory:
+
+```bash
+git clone https://github.com/deadduck-09/Noctalia-Novel-Reader.git \
+  ~/.local/share/noctalia/plugins/novel
+```
+
+**Important:** The plugin directory must be named `novel`.
+
+If a directory already exists at this location, back it up or remove it before installing.
+
+### 4. Enable the plugin
+
+```bash
+noctalia msg plugins enable gigi/novel
+```
+
+### 5. Configure Python
+
+Open:
+
+**Noctalia Settings → Plugins → Novel**
+
+Find the Python executable setting and set it to your virtual environment's Python executable.
+
+Get its absolute path using:
+
+```bash
+readlink -f ~/.venvs/novel/bin/python
+```
+
+Use the resulting path in your plugin settings.
+
+For example:
 
 ```toml
 [plugin_settings."gigi/novel"]
 python = "/home/you/.venvs/novel/bin/python"
 ```
 
-On Arch, `Pillow` is `python-pillow`; `curl_cffi` is in the AUR or installable
-with `pip`.
+Replace `/home/you` with your actual home directory.
 
-## Backend
+> Relative paths and `~` are not expanded. Always use the full absolute path.
 
-The Python backend (`novel_server/`) is started on demand and listens on
-`127.0.0.1:5151`. It shuts itself down after 15 minutes of inactivity
-(`NOVEL_IDLE_SECONDS` to override), so it uses no RAM while the panel is closed.
+### 6. Open the reader
 
-Resource use is kept small on purpose:
-
-- covers are downscaled server-side to the width the panel asks for
-  (`?w=240`) and re-encoded as JPEG;
-- the in-memory image cache is tiny (24 entries) and covers are cached on disk
-  (trimmed to 120 files);
-- the freewebnovel chapter-list cache keeps only the 20 newest files.
-
-## Install
-
-Clone straight into your Noctalia plugins directory:
-
-```sh
-git clone https://github.com/deadduck-09/Noctalia-Novel-Reader \
-  ~/.local/share/noctalia/plugins/novel
-
-noctalia msg plugins enable gigi/novel
+```bash
 noctalia msg panel-toggle gigi/novel:reader
 ```
 
-The plugin directory must be named `novel`. If
-`~/.local/share/noctalia/plugins/novel` already exists, remove or rename it
-first; you can also copy these files there manually.
+Your Novel panel is now ready!
 
-Bind it to a key. For niri:
+## Keyboard Shortcuts
+
+### Reader
+
+| Key       | Action                                    |
+| --------- | ----------------------------------------- |
+| `b`       | Go back to detail / list / close          |
+| `j` / `k` | Move down / up through paragraphs         |
+| `m`       | Highlight / unhighlight focused paragraph |
+| `n` / `p` | Next / previous chapter                   |
+| `l`       | Toggle library                            |
+| `+` / `-` | Increase / decrease text size             |
+
+- Paragraph navigation automatically wraps to the next or previous chapter at the ends.
+- Clicking a paragraph also toggles its highlight.
+- Highlights are saved per chapter in `highlights.json` inside the plugin's data directory.
+
+### Novel Details
+
+| Key | Action                     |
+| --- | -------------------------- |
+| `b` | Back to the novel list     |
+| `l` | Toggle library             |
+| `s` | Start from chapter 1       |
+| `c` | Continue last-read chapter |
+| `n` | Read the next chapter      |
+
+## Keybindings
+
+You can bind the Novel Reader to a keyboard shortcut using either Niri or Hyprland.
+
+**Niri**
+
+Add to your `config.kdl`:
 
 ```kdl
-Mod+Shift+N { spawn "noctalia" "msg" "panel-toggle" "gigi/novel:reader"; }
+Mod+Shift+N {
+    spawn "noctalia" "msg" "panel-toggle" "gigi/novel:reader";
+}
 ```
 
-## Uninstall
+**Hyprland (Lua)**
 
-```sh
+Add to your Hyprland Lua configuration:
+
+```lua
+hl.bind(mainMod .. " + Shift + N", hl.dsp.exec_cmd("noctalia msg panel-toggle gigi/novel:reader"))
+```
+
+Press **Super + Shift + N** to toggle the Novel Reader panel.
+
+## Backend
+
+The Python backend (`novel_server/`) starts automatically when needed and listens on:
+
+```text
+127.0.0.1:5151
+```
+
+It automatically shuts down after 15 minutes of inactivity.
+
+The idle timeout can be customized using:
+
+```text
+NOVEL_IDLE_SECONDS
+```
+
+### Lightweight by Design
+
+Resource usage is kept low intentionally:
+
+- Backend starts on demand instead of running continuously.
+- Covers are resized server-side to the requested width (240 px).
+- Images are re-encoded as JPEG.
+- In-memory image cache is limited to 24 entries.
+- Disk cover cache is automatically trimmed to 120 files.
+- FreeWebNovel chapter-list cache keeps only the 20 newest files.
+
+## Uninstallation
+
+Disable the plugin:
+
+```bash
 noctalia msg plugins disable gigi/novel
+```
+
+Remove the plugin files:
+
+```bash
 rm -rf ~/.local/share/noctalia/plugins/novel
 ```
 
+Optionally remove the Python environment:
+
+```bash
+rm -rf ~/.venvs/novel
+```
+
+This also removes the dedicated Python dependencies installed for the plugin.
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT License — see [LICENSE](https://github.com/deadduck-09/Noctalia-Novel-Reader/blob/main/LICENSE).
