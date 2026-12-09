@@ -93,7 +93,7 @@ Resource use is kept small on purpose:
 Clone straight into your Noctalia plugins directory:
 
 ```sh
-git clone https://github.com/<your-github-username>/noctalia-novel-plugin \
+git clone https://github.com/deadduck-09/Noctalia-Novel-Reader \
   ~/.local/share/noctalia/plugins/novel
 
 noctalia msg plugins enable gigi/novel
