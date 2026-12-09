@@ -1,3 +1,7 @@
+-- Copyright (C) 2026 dhrruvsharma
+--
+-- Ported from Quickshell/QML plugins
+--
 -- Copyright (C) 2026 deadduck-09
 -- Ported from the Quickshell/QML panel in dhrruvsharma/shell
 -- (https://github.com/dhrruvsharma/shell), copyright (C) 2026 dhrruvsharma.

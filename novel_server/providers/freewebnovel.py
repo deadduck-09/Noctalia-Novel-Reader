@@ -1,6 +1,40 @@
-# Adapted from dhrruvsharma/shell:
-#   https://github.com/dhrruvsharma/shell/blob/main/quickshell/scripts/novel_server/providers/freewebnovel.py
+#!/usr/bin/env python3
 # Copyright (C) 2026 dhrruvsharma
+#
+# This file is distributed under the GNU General Public License, version 3
+# or (at your option) any later version.
+#
+# Modified by deadduck-09 for the Noctalia plugin:
+# - Removed QuickShell-era code and storage layer
+# - Moved data paths into the plugin directory
+# - Added plugin-specific endpoints and caching support
+#
+# Copyright (C) 2026 dhrruvsharma
+#
+# This file is distributed under the GNU General Public License, version 3
+# or (at your option) any later version.
+#
+# Modified by deadduck-09 for the Noctalia plugin:
+# - Removed QuickShell-era code and storage layer
+# - Moved data paths into the plugin directory
+# - Added plugin-specific endpoints and caching support
+#
+# Copyright (C) 2026 dhrruvsharma
+#
+# This file is distributed under the GNU General Public License, version 3
+# or (at your option) any later version.
+#
+# Modified by deadduck-09 for the Noctalia plugin:
+# - Removed QuickShell-era code and storage layer
+# - Moved data paths into the plugin directory
+# - Added plugin-specific endpoints and caching support
+#
+#!/usr/bin/env python3
+import os, sys
+
+import os, sys
+
+#   https://github.com/dhrruvsharma/shell/blob/main/quickshell/scripts/novel_server/providers/freewebnovel.py
 #
 # Modified by deadduck-09 in 2026 for this Noctalia plugin.
 #
