@@ -210,6 +210,10 @@ rm -rf ~/.venvs/novel
 
 This also removes the dedicated Python dependencies installed for the plugin.
 
-## License
+## Credits and license
 
-MIT License — see [LICENSE](https://github.com/deadduck-09/Noctalia-Novel-Reader/blob/main/LICENSE).
+This plugin is a port of the Novel Reader from [dhrruvsharma/shell](https://github.com/dhrruvsharma/shell), copyright (C) 2026 dhrruvsharma, and is distributed under the GNU General Public License, version 3 or later.
+
+The Luau panel is a port of the upstream Quickshell/QML views. Everything under `novel_server/` is derived from `quickshell/scripts/novel_server/`.
+
+See [LICENSE](LICENSE) for the full license text.

@@ -1,3 +1,8 @@
+-- Copyright (C) 2026 deadduck-09
+-- Ported from the Quickshell/QML panel in dhrruvsharma/shell
+-- (https://github.com/dhrruvsharma/shell), copyright (C) 2026 dhrruvsharma.
+-- Distributed under the GNU General Public License, version 3 or later.
+-- See LICENSE.
 -- Novel panel for Noctalia v5 (Luau). Ported from the Quickshell/QML Novel
 -- panel (Browse / Library / Reader). Backend: novel_server (started on demand,
 -- exits by itself after a while so it costs no RAM in the background).

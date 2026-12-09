@@ -1,3 +1,11 @@
+# Adapted from dhrruvsharma/shell:
+#   https://github.com/dhrruvsharma/shell/blob/main/quickshell/scripts/novel_server/providers/freewebnovel.py
+# Copyright (C) 2026 dhrruvsharma
+#
+# Modified by deadduck-09 in 2026 for this Noctalia plugin.
+#
+# This file is distributed under the GNU General Public License, version 3
+# or (at your option) any later version. See the LICENSE file.
 """
 FreeWebNovel provider  –  https://freewebnovel.com
 

@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# Adapted from dhrruvsharma/shell:
+#   https://github.com/dhrruvsharma/shell/blob/main/quickshell/scripts/novel_server/server.py
+# Copyright (C) 2026 dhrruvsharma
+#
+# Modified by deadduck-09 in 2026 for this Noctalia plugin.
+#
+# This file is distributed under the GNU General Public License, version 3
+# or (at your option) any later version. See the LICENSE file.
 """
 Novel backend server for QuickShell ServiceNovel.
 Serves clean JSON on http://127.0.0.1:5151

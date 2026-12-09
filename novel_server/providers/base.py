@@ -1,3 +1,11 @@
+# Taken from dhrruvsharma/shell:
+#   https://github.com/dhrruvsharma/shell/blob/main/quickshell/scripts/novel_server/providers/base.py
+# Copyright (C) 2026 dhrruvsharma
+#
+# Unmodified from upstream except for this header.
+#
+# This file is distributed under the GNU General Public License, version 3
+# or (at your option) any later version. See the LICENSE file.
 """
 Base provider interface.
 Every scraping source must subclass NovelProvider and implement all abstract methods.

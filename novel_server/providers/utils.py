@@ -1,3 +1,11 @@
+# Taken from dhrruvsharma/shell:
+#   https://github.com/dhrruvsharma/shell/blob/main/quickshell/scripts/novel_server/providers/utils.py
+# Copyright (C) 2026 dhrruvsharma
+#
+# Unmodified from upstream except for this header.
+#
+# This file is distributed under the GNU General Public License, version 3
+# or (at your option) any later version. See the LICENSE file.
 """
 Shared utilities: HTTP session, fetch helpers, TTL cache, text cleaning.
 Imported by providers — never by server.py directly.
